@@ -15,14 +15,11 @@ class EmbryoCNNLSTM(nn.Module):
             num_layers=num_layers,
             batch_first=True
         )
-        self.classifier = nn.Sequential(
-            nn.Dropout(0.3),
-            nn.Linear(hidden_size, num_classes)
-        )
+        self.fc = nn.Linear(hidden_size, num_classes)
 
     def forward(self, x):
         b, t, c, h, w = x.size()
         x = x.view(b * t, c, h, w)
         feats = self.cnn_features(x).view(b, t, self.feature_dim)
         lstm_out, _ = self.lstm(feats)
-        return self.classifier(lstm_out[:, -1, :])
+        return self.fc(lstm_out[:, -1, :])
