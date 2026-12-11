@@ -6,6 +6,19 @@ from src.auth import init_db
 from src.auth_ui import show_auth_page
 from src.dashboard import show_dashboard
 from src.landing import show_landing_page
+import os
+import sys
+import glob
+import base64
+import streamlit as st
+
+# Ensure root directory is in Python path for Streamlit Cloud
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from src.auth import init_db
+from src.auth_ui import show_auth_page
+from src.dashboard import show_dashboard
+from src.landing import show_landing_page
 
 st.set_page_config(
     page_title="EmbryoXAI | Explainable IVF Development Platform",
