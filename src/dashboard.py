@@ -67,6 +67,7 @@ def render_profile_form(user, is_mandatory=False):
                     st.error(f"❌ {msg}")
 
 def render_bottom_left_profile(user, role):
+    """Renders the user profile card, edit drawer, and logout at the bottom-left of the sidebar."""
     st.markdown("<div style='margin-top: 120px;'></div>", unsafe_allow_html=True)
     st.divider()
     email_display = user.get("email") or "⚠️ Email required"
@@ -183,8 +184,4 @@ def show_dashboard():
     st.markdown(f'<div class="clinical-box">{insight_text}</div>', unsafe_allow_html=True)
     st.write("")
 
-    render_role_tabs(
-        user, role, allowed_tabs, classes, probs,
-        clean_label, pred_label, confidence,
-        sequence_tensor, device, raw_rgb_list, heatmaps
-    )
+    render_role_tabs(user, role, allowed_tabs, classes, probs, clean_label, pred_label, confidence, sequence_tensor, device, raw_rgb_list, heatmaps)
